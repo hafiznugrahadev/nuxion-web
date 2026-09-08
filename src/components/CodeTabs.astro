@@ -1,0 +1,109 @@
+---
+import CopyButton from "./CopyButton.astro";
+
+/** Accessible tablist over dictionary-provided code samples. */
+interface Tab {
+  label: string;
+  desc: string;
+  code: string;
+}
+interface Props {
+  tabs: Tab[];
+  copyLabel: string;
+  copiedLabel: string;
+}
+const { tabs, copyLabel, copiedLabel } = Astro.props;
+const uid = `codetabs-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div data-code-tabs class="overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface shadow-sm">
+  <div
+    role="tablist"
+    aria-label={tabs.map((tab) => tab.label).join(" / ")}
+    class="flex flex-wrap items-center gap-1 border-b border-outline-variant/40 bg-surface-container-low px-3 py-2"
+  >
+    {
+      tabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${uid}-tab-${i}`}
+          aria-controls={`${uid}-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab-index={i}
+          class="rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors aria-selected:bg-secondary-container aria-selected:text-on-secondary-container data-[inactive]:text-on-surface-variant hover:data-[inactive]:bg-surface-container-high"
+          data-inactive={i === 0 ? undefined : ""}
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    tabs.map((tab, i) => (
+      <div
+        role="tabpanel"
+        id={`${uid}-panel-${i}`}
+        aria-labelledby={`${uid}-tab-${i}`}
+        class:list={["flex flex-col", i !== 0 && "hidden"]}
+        data-panel-index={i}
+        tabindex="0"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/30 px-5 py-3">
+          <p class="text-sm text-on-surface-variant">{tab.desc}</p>
+          <CopyButton
+            target={`#${uid}-code-${i}`}
+            label={copyLabel}
+            copiedLabel={copiedLabel}
+            class="shrink-0 rounded-lg px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-on-surface-variant ring-1 ring-outline-variant/60 transition-colors hover:bg-surface-container"
+          />
+        </div>
+        <pre
+          id={`${uid}-code-${i}`}
+          class="overflow-x-auto bg-inverse-surface p-5 font-mono text-xs leading-relaxed text-inverse-on-surface dark:bg-surface-container-lowest dark:text-on-surface"><code>{tab.code}</code></pre
+        >
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-code-tabs]").forEach((widget) => {
+    const tabButtons = Array.from(widget.querySelectorAll<HTMLButtonElement>("[role='tab']"));
+    const panels = Array.from(widget.querySelectorAll<HTMLElement>("[role='tabpanel']"));
+
+    const activate = (index: number, focus = false) => {
+      tabButtons.forEach((btn, i) => {
+        const active = i === index;
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        if (active) {
+          btn.removeAttribute("data-inactive");
+        } else {
+          btn.setAttribute("data-inactive", "");
+        }
+        panels[i]?.classList.toggle("hidden", !active);
+      });
+      if (focus) tabButtons[index]?.focus();
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => activate(Number(btn.dataset.tabIndex)));
+      btn.addEventListener("keydown", (event) => {
+        const current = Number(btn.dataset.tabIndex);
+        const last = tabButtons.length - 1;
+        let next: number | null = null;
+        if (event.key === "ArrowRight") next = (current + 1) % tabButtons.length;
+        else if (event.key === "ArrowLeft") next = (current - 1 + tabButtons.length) % tabButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = last;
+        if (next !== null) {
+          event.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+  });
+</script>

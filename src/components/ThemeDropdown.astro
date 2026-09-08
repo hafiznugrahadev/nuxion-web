@@ -1,0 +1,161 @@
+---
+import { t, type Locale } from "../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const labels = t(lang).header.theme;
+
+const OPTIONS = [
+  { mode: "system", icon: "brightness_auto", label: labels.system },
+  { mode: "light", icon: "light_mode", label: labels.light },
+  { mode: "dark", icon: "dark_mode", label: labels.dark },
+] as const;
+---
+
+<div class="relative" data-theme-dropdown>
+  <button
+    type="button"
+    class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 hover:text-on-surface"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-label={labels.system}
+    data-trigger
+  >
+    {
+      OPTIONS.map((option) => (
+        <span
+          class="material-symbols-outlined hidden"
+          style="font-size: 20px"
+          data-mode-icon={option.mode}
+          aria-hidden="true"
+        >
+          {option.icon}
+        </span>
+      ))
+    }
+  </button>
+
+  <div
+    role="menu"
+    aria-label={labels.system}
+    class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-xl border border-outline-variant/60 bg-surface-container-low p-1 shadow-lg"
+    data-menu
+  >
+    {
+      OPTIONS.map((option) => (
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked="false"
+          data-mode={option.mode}
+          data-label={option.label}
+          class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface aria-checked:bg-secondary-container aria-checked:text-on-secondary-container"
+        >
+          <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">
+            {option.icon}
+          </span>
+          {option.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const MODES = ["system", "light", "dark"] as const;
+  type Mode = (typeof MODES)[number];
+
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function apply(mode: Mode) {
+    const dark = mode === "dark" || (mode === "system" && media.matches);
+    const root = document.documentElement;
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    root.classList.toggle("dark", dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+  }
+
+  function readMode(): Mode {
+    const stored = localStorage.getItem("theme-mode");
+    return MODES.includes(stored as Mode) ? (stored as Mode) : "system";
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-theme-dropdown]").forEach((dropdown) => {
+    const trigger = dropdown.querySelector<HTMLButtonElement>("[data-trigger]")!;
+    const menu = dropdown.querySelector<HTMLElement>("[data-menu]")!;
+    const items = Array.from(menu.querySelectorAll<HTMLButtonElement>("[role='menuitemradio']"));
+
+    // Reflect the current mode onto the trigger icon and menu check states.
+    const render = () => {
+      const mode = readMode();
+      trigger.querySelectorAll<HTMLElement>("[data-mode-icon]").forEach((icon) => {
+        icon.classList.toggle("hidden", icon.dataset.modeIcon !== mode);
+      });
+      trigger.setAttribute(
+        "aria-label",
+        items.find((item) => item.dataset.mode === mode)?.dataset.label ?? mode,
+      );
+      items.forEach((item) => {
+        item.setAttribute("aria-checked", String(item.dataset.mode === mode));
+      });
+    };
+
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("hidden", !open);
+      trigger.setAttribute("aria-expanded", String(open));
+      if (open) {
+        items.find((item) => item.getAttribute("aria-checked") === "true")?.focus();
+      }
+    };
+
+    const isOpen = () => !menu.classList.contains("hidden");
+
+    trigger.addEventListener("click", () => setOpen(!isOpen()));
+
+    items.forEach((item) => {
+      item.addEventListener("click", () => {
+        const mode = item.dataset.mode as Mode;
+        localStorage.setItem("theme-mode", mode);
+        apply(mode);
+        render();
+        setOpen(false);
+        trigger.focus();
+      });
+    });
+
+    // Close on outside click / Escape; move focus with arrow keys.
+    document.addEventListener("click", (event) => {
+      if (isOpen() && !dropdown.contains(event.target as Node)) setOpen(false);
+    });
+
+    dropdown.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        trigger.focus();
+        return;
+      }
+      if (!isOpen()) return;
+      const current = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const next =
+          event.key === "ArrowDown"
+            ? (current + 1) % items.length
+            : (current - 1 + items.length) % items.length;
+        items[next]?.focus();
+      }
+    });
+
+    // Follow OS switches while in system mode.
+    media.addEventListener("change", () => {
+      if (readMode() === "system") {
+        apply("system");
+        render();
+      }
+    });
+
+    render();
+  });
+</script>

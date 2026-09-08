@@ -1,0 +1,56 @@
+---
+import CopyButton from "./CopyButton.astro";
+import { t, type Locale } from "../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const d = t(lang).cta;
+const DOCS = "https://github.com/hafiznugrahadev/nuxion#readme";
+---
+
+<section class="bg-surface-container-low py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div
+      class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-navy via-brand-blue to-brand-teal px-6 py-14 text-center text-white shadow-lg sm:px-12 md:py-16"
+    >
+      <!-- Ambience -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="absolute -left-16 top-0 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-brand-mint/20 blur-3xl"></div>
+      </div>
+
+      <div class="relative mx-auto flex max-w-2xl flex-col items-center gap-5">
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-xs uppercase tracking-wider"
+        >
+          <span class="material-symbols-outlined" style="font-size: 16px" aria-hidden="true">rocket_launch</span>
+          {d.eyebrow}
+        </span>
+
+        <h2 class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{d.title}</h2>
+        <p class="max-w-xl leading-relaxed text-white/80">{d.desc}</p>
+
+        <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <CopyButton
+            text="bun create nuxion@latest my-app"
+            label={d.copyCta}
+            copiedLabel={d.copied}
+            icon="terminal"
+            class="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-brand-navy shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          />
+          <a
+            href={DOCS}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex h-11 items-center gap-2 rounded-full border border-white/30 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">menu_book</span>
+            {d.docsCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

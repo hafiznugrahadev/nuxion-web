@@ -1,0 +1,40 @@
+---
+/**
+ * Copy-to-clipboard button. Provide `text` (literal) or `target` (CSS
+ * selector whose rendered text is copied). Styling comes via `class`.
+ * Feedback state is CSS-only (`.is-copied`), driven by src/scripts/copy.ts.
+ */
+interface Props {
+  text?: string;
+  target?: string;
+  label: string;
+  copiedLabel: string;
+  icon?: string;
+  class?: string;
+}
+
+const {
+  text,
+  target,
+  label,
+  copiedLabel,
+  icon = "content_copy",
+  class: className = "",
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class={`copy-btn ${className}`}
+  data-copy={text}
+  data-copy-target={target}
+>
+  <span class="copy-default inline-flex items-center gap-2 whitespace-nowrap">
+    <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">{icon}</span>
+    {label}
+  </span>
+  <span class="copy-copied inline-flex items-center gap-2 whitespace-nowrap">
+    <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">check</span>
+    {copiedLabel}
+  </span>
+</button>

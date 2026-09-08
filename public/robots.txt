@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nuxion-web.vercel.app/sitemap-index.xml

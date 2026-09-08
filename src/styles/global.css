@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by the data-theme attribute (set before paint by the
+   inline script in Layout.astro), not by prefers-color-scheme directly. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ── MD3 role tokens (raw values flip per theme) ─────────────────────── */
+:root {
+  --md-surface: #fcfcfc;
+  --md-on-surface: #333333;
+  --md-surface-container: #f0f0f0;
+  --md-surface-container-low: #f5f5f5;
+  --md-surface-container-high: #ebebeb;
+  --md-surface-container-highest: #e6e6e6;
+  --md-surface-container-lowest: #ffffff;
+  --md-on-surface-variant: #666666;
+  --md-outline: #999999;
+  --md-outline-variant: #cccccc;
+  --md-secondary-container: #e6e6e6;
+  --md-on-secondary-container: #333333;
+  --md-primary: #000000;
+  --md-on-primary: #ffffff;
+  --md-secondary: #ffffff;
+  --md-on-secondary: #ffffff;
+  --md-error: #d42847;
+  --md-warning: #7a5000;
+  --md-inverse-surface: #333333;
+  --md-inverse-on-surface: #f5f5f5;
+  --md-primary-container: #e6e6e6;
+  --md-on-primary-container: #333333;
+  --md-tertiary-container: #e6ce9f;
+
+  /* Brand palette (static, same in both themes) */
+  --md-brand-navy: #16265c;
+  --md-brand-blue: #2e4396;
+  --md-brand-teal: #0aa590;
+  --md-brand-teal-deep: #0a6e60;
+  --md-brand-mint: #26e89d;
+}
+
+[data-theme="dark"] {
+  /* Darker than the reference ramp (#333 base) per user preference. */
+  --md-surface: #262626;
+  --md-on-surface: #e6e6e6;
+  --md-surface-container: #2e2e2e;
+  --md-surface-container-low: #1e1e1e;
+  --md-surface-container-high: #363636;
+  --md-surface-container-highest: #404040;
+  --md-surface-container-lowest: #141414;
+  --md-on-surface-variant: #e6e6e6;
+  --md-outline: #b3b3b3;
+  --md-outline-variant: #3f3f3f;
+  --md-secondary-container: #666666;
+  --md-on-secondary-container: #e6e6e6;
+  --md-primary: #e6e6e6;
+  --md-on-primary: #4c4c4c;
+  --md-secondary: #666666;
+  --md-on-secondary: #4c4c4c;
+  --md-error: #e692a1;
+  --md-warning: #f7c154;
+  --md-inverse-surface: #fcfcfc;
+  --md-inverse-on-surface: #333333;
+  --md-primary-container: #666666;
+  --md-on-primary-container: #e6e6e6;
+  --md-tertiary-container: #664403;
+}
+
+/* ── Tailwind theme mapping ──────────────────────────────────────────── */
+/* `inline` makes each utility emit the --md-* var directly so it
+   re-resolves wherever [data-theme] applies. Use the --md-* names (not
+   var(--color-*)) in hand-written CSS. */
+@theme inline {
+  --color-surface: var(--md-surface);
+  --color-on-surface: var(--md-on-surface);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  /* Alias used by filled secondary buttons (same convention as the reference). */
+  --color-secondary-foreground: var(--md-on-secondary-container);
+  --color-error: var(--md-error);
+  --color-warning: var(--md-warning);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-brand-navy: var(--md-brand-navy);
+  --color-brand-blue: var(--md-brand-blue);
+  --color-brand-teal: var(--md-brand-teal);
+  --color-brand-teal-deep: var(--md-brand-teal-deep);
+  --color-brand-mint: var(--md-brand-mint);
+}
+
+@theme {
+  --font-sans: "Google Sans", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Material Symbols base (Google Fonts stylesheet also defines this;
+      duplicated so icons still lay out correctly if it ever fails).
+      Kept in @layer base so Tailwind utilities like `hidden` win. ─────── */
+@layer base {
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    user-select: none;
+  }
+}
+
+/* Google's hosted icon stylesheet also sets display:block on this class,
+   unlayered — which would beat Tailwind's layered `hidden` utility.
+   Higher specificity restores hiding for icon spans. */
+.material-symbols-outlined.hidden {
+  display: none;
+}
+
+/* ── Copy-button feedback state (pure CSS class swap) ────────────────── */
+.copy-btn.is-copied .copy-default {
+  display: none;
+}
+.copy-btn:not(.is-copied) .copy-copied {
+  display: none;
+}
+
+/* ── Hero ambience (decorative layers, frozen under reduced motion) ──── */
+.hero-grid {
+  position: absolute;
+  inset: -3rem;
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: hero-grid-pan 70s linear infinite;
+}
+[data-theme="dark"] .hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+}
+.hero-grid-mask {
+  mask-image: radial-gradient(90% 72% at 50% 0%, black 32%, transparent 78%);
+  -webkit-mask-image: radial-gradient(90% 72% at 50% 0%, black 32%, transparent 78%);
+}
+
+@keyframes hero-grid-pan {
+  to {
+    transform: translate3d(44px, 44px, 0);
+  }
+}
+@keyframes hero-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, -7%, 0) scale(1.14);
+  }
+}
+@keyframes hero-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-11%, 9%, 0) scale(0.94);
+  }
+}
+@keyframes hero-sweep {
+  0% {
+    transform: translateX(-170%) skewX(-14deg);
+  }
+  55%,
+  100% {
+    transform: translateX(360%) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid,
+  .hero-drift-a,
+  .hero-drift-b,
+  .hero-sweep {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,32 @@
+---
+import CodeTabs from "./CodeTabs.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { t, type Locale } from "../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const all = t(lang);
+const d = all.stack;
+---
+
+<section id="stack" class="scroll-mt-24 bg-surface-container-low py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <SectionHeading eyebrow={d.eyebrow} title={d.title} lead={d.desc} icon="layers" />
+
+    <div class="mt-8 flex flex-wrap gap-2">
+      {
+        d.chips.map((chip) => (
+          <span class="rounded-full border border-outline-variant/60 bg-surface px-3.5 py-1.5 text-xs font-medium text-on-surface-variant shadow-sm transition-colors hover:border-brand-teal-deep/40 hover:text-on-surface">
+            {chip}
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 max-w-4xl">
+      <CodeTabs tabs={d.tabs} copyLabel={all.quickstart.copy} copiedLabel={all.quickstart.copied} />
+    </div>
+  </div>
+</section>

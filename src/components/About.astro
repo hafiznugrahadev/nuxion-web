@@ -1,0 +1,180 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { t, type Locale } from "../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const d = t(lang).about;
+
+// One icon per focus item, in dictionary order.
+const FOCUS_ICONS = ["manage_search", "smart_toy", "dashboard", "verified_user", "web", "dns"];
+---
+
+<section id="about" class="scroll-mt-24 bg-surface py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <SectionHeading eyebrow={d.eyebrow} title={d.title} icon="person" />
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Bio + focus -->
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        <div class="flex flex-col gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-6 shadow-sm sm:p-8">
+          <div class="flex items-center gap-4">
+            <span
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-navy via-brand-blue to-brand-teal text-lg font-bold text-white shadow-md"
+              aria-hidden="true"
+            >
+              HN
+            </span>
+            <div class="flex flex-col">
+              <span class="text-lg font-semibold tracking-tight text-on-surface">Hafiz Nugraha</span>
+              <span class="font-mono text-xs text-on-surface-variant">Fullstack · AI Integration · Tabalong, ID 🇮🇩</span>
+            </div>
+          </div>
+          {d.bio.map((paragraph) => <p class="leading-relaxed text-on-surface-variant">{paragraph}</p>)}
+        </div>
+
+        <div class="rounded-2xl border border-outline-variant/60 p-6 shadow-sm sm:p-8">
+          <h3 class="text-base font-semibold tracking-tight text-on-surface">{d.focusLabel}</h3>
+          <ul class="mt-4 flex flex-col gap-3">
+            {
+              d.focus.map((item, i) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-on-surface-variant">
+                  <span
+                    class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary-container text-brand-teal-deep dark:text-brand-mint"
+                    aria-hidden="true"
+                  >
+                    <span class="material-symbols-outlined" style="font-size: 16px">
+                      {FOCUS_ICONS[i]}
+                    </span>
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Availability + contact -->
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <div
+          class="relative overflow-hidden rounded-2xl border border-brand-teal-deep/30 bg-gradient-to-br from-brand-navy via-brand-blue to-brand-teal p-6 text-white shadow-md sm:p-8"
+        >
+          <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+          <h3 class="flex items-center gap-2 text-base font-semibold tracking-tight">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-mint opacity-75 motion-reduce:hidden"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-mint"></span>
+            </span>
+            {d.availability.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/80">{d.availability.desc}</p>
+          <ul class="mt-4 flex flex-col gap-2 text-sm">
+            {
+              d.availability.items.map((item) => (
+                <li class="flex items-start gap-2 text-white/90">
+                  <span
+                    class="material-symbols-outlined mt-0.5 shrink-0 text-brand-mint"
+                    style="font-size: 16px"
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-outline-variant/60 bg-surface-container-low p-6 shadow-sm sm:p-8">
+          <h3 class="text-base font-semibold tracking-tight text-on-surface">{d.contactLabel}</h3>
+          <p class="mt-1 text-sm text-on-surface-variant">{d.contactDesc}</p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            {
+              d.contact.map((item) => (
+                <a
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noopener" : undefined}
+                  class="group flex items-center gap-3 rounded-xl border border-outline-variant/60 bg-surface px-4 py-3 text-sm font-medium text-on-surface shadow-sm transition-colors hover:border-brand-teal-deep/40 hover:bg-surface-container-high"
+                >
+                  <span
+                    class="material-symbols-outlined text-brand-teal-deep dark:text-brand-mint"
+                    style="font-size: 18px"
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  <span class="min-w-0 truncate">{item.label}</span>
+                  <span
+                    class="material-symbols-outlined ml-auto text-on-surface-variant transition-transform group-hover:translate-x-0.5"
+                    style="font-size: 16px"
+                    aria-hidden="true"
+                  >
+                    arrow_outward
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured production work -->
+    <div class="mt-16 flex items-center gap-3">
+      <h3 class="text-xl font-bold tracking-tight text-on-surface">{d.projectsLabel}</h3>
+      <span class="h-px flex-1 bg-outline-variant/50" aria-hidden="true"></span>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        d.projects.map((project) => (
+          <article
+            class:list={[
+              "group flex flex-col gap-3 rounded-2xl border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md",
+              project.featured
+                ? "md:col-span-2 lg:col-span-1 border-brand-teal-deep/40 ring-1 ring-brand-teal-deep/20 dark:border-brand-mint/40 dark:ring-brand-mint/20"
+                : "border-outline-variant/60",
+            ]}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-base font-semibold tracking-tight text-on-surface">
+                {project.featured && (
+                  <span
+                    class="material-symbols-outlined mr-1 align-[-3px] text-brand-teal-deep dark:text-brand-mint"
+                    style="font-size: 18px"
+                    aria-label="Featured"
+                  >
+                    star
+                  </span>
+                )}
+                {project.name}
+              </h4>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener"
+                class="material-symbols-outlined shrink-0 rounded-full p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
+                aria-label={project.name}
+              >
+                arrow_outward
+              </a>
+            </div>
+            <p class="text-sm leading-relaxed text-on-surface-variant">{project.desc}</p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-1">
+              {project.tags.map((tag) => (
+                <span class="rounded-full bg-surface-container px-2.5 py-0.5 font-mono text-[11px] text-on-surface-variant">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
