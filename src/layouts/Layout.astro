@@ -16,14 +16,53 @@ const pageTitle = title ?? d.meta.title;
 const pageDesc = description ?? d.meta.description;
 
 // Canonical + hreflang alternates for this exact page.
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE);
+const siteUrl = Astro.site ?? SITE;
+const canonical = new URL(Astro.url.pathname, siteUrl);
 const alternate = (target: Locale) =>
   new URL(
     target === "en"
       ? Astro.url.pathname.replace(/^\/id(?=\/|$)/, "") || "/"
       : `/id${Astro.url.pathname === "/" ? "/" : Astro.url.pathname}`,
-    Astro.site ?? SITE,
+    siteUrl,
   );
+
+const ogImage = new URL("/og.png", siteUrl);
+const ogLocale = lang === "id" ? "id_ID" : "en_US";
+
+// Structured data: the site, the starter kit, and its author.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Nuxion",
+      description: pageDesc,
+      inLanguage: lang === "id" ? "id-ID" : "en-US",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${siteUrl}/#software`,
+      name: "Nuxion",
+      description: pageDesc,
+      url: siteUrl,
+      codeRepository: "https://github.com/hafiznugrahadev/nuxion",
+      programmingLanguage: ["TypeScript", "Vue"],
+      runtimePlatform: "Node.js",
+      author: { "@id": `${siteUrl}/#person` },
+      image: ogImage.href,
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Hafiz Nugraha",
+      url: "https://github.com/hafiznugrahadev",
+      jobTitle: "Fullstack Developer",
+      homeLocation: { "@type": "Place", name: "Tabalong, Indonesia" },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -41,11 +80,24 @@ const alternate = (target: Locale) =>
     <link rel="alternate" hreflang="x-default" href={alternate("en")} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Nuxion" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={lang === "id" ? "en_US" : "id_ID"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nuxion logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Fonts: brand stack falls back to Poppins; icons use Material Symbols. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
