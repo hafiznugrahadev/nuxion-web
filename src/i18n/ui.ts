@@ -167,6 +167,12 @@ const en = {
         footerLeft: "Mailpit local SMTP inbox",
         footerRight: "Plug and play",
       },
+      {
+        pill: "Pino + Mattermost",
+        title: "Structured logging",
+        desc: "Structured JSON to stdout in production, pretty output in dev — plus an optional Mattermost webhook driver that ships errors to your channel, buffered so the app never blocks on logging.",
+        specs: ["Level-gated, default error", "Fire-and-forget + retry", "Skips HTTP access logs"],
+      },
     ],
   },
 
@@ -209,7 +215,12 @@ JWT_SECRET="<generated-by-scaffolder>"
 JWT_ACCESS_TTL="15m"
 JWT_REFRESH_TTL="7d"
 API_PORT=8000
-WEB_PORT=3000`,
+WEB_PORT=3000
+
+# Optional: Mattermost log driver (off by default)
+MATTERMOST_LOG_ENABLED=false
+MATTERMOST_LOG_WEBHOOK_URL=
+MATTERMOST_LOG_LEVEL=error`,
       },
       {
         label: "turbo.json",
@@ -499,6 +510,12 @@ const id: Dictionary = {
         footerLeft: "Inbox SMTP lokal via Mailpit",
         footerRight: "Plug and play",
       },
+      {
+        pill: "Pino + Mattermost",
+        title: "Logging terstruktur",
+        desc: "Log JSON terstruktur ke stdout di produksi, output pretty di dev — plus driver webhook Mattermost opsional yang meneruskan error ke channel kamu, dibuffer agar app tetap jalan walau webhook mati.",
+        specs: ["Level-gated, default error", "Fire-and-forget + retry", "Lewati HTTP access log"],
+      },
     ],
   },
 
@@ -541,7 +558,12 @@ JWT_SECRET="<dibuat-oleh-scaffolder>"
 JWT_ACCESS_TTL="15m"
 JWT_REFRESH_TTL="7d"
 API_PORT=8000
-WEB_PORT=3000`,
+WEB_PORT=3000
+
+# Opsional: driver log Mattermost (mati secara default)
+MATTERMOST_LOG_ENABLED=false
+MATTERMOST_LOG_WEBHOOK_URL=
+MATTERMOST_LOG_LEVEL=error`,
       },
       {
         label: "turbo.json",
