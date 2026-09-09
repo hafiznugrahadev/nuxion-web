@@ -22,13 +22,13 @@ const currentPath = Astro.url.pathname;
         aria-current={code === lang ? "true" : undefined}
         aria-label={name}
         class:list={[
-          "inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-semibold transition-colors",
+          "inline-flex h-11 items-center gap-1 rounded-full px-2 text-xs font-semibold transition-colors sm:px-2.5 lg:h-8",
           code === lang
             ? "bg-secondary-container text-on-secondary-container"
             : "text-on-surface-variant hover:text-on-surface",
         ]}
       >
-        <span class="material-symbols-outlined" style="font-size: 16px" aria-hidden="true">
+        <span class="material-symbols-outlined max-sm:hidden" style="font-size: 16px" aria-hidden="true">
           translate
         </span>
         {code.toUpperCase()}

@@ -29,11 +29,13 @@ const en = {
 
   header: {
     subtitle: "NestJS + Nuxt Monorepo",
+    menu: "Menu",
+    close: "Close",
     nav: [
-      { href: "#features", label: "Features" },
-      { href: "#quickstart", label: "Quickstart" },
-      { href: "#stack", label: "Tech Stack" },
-      { href: "#about", label: "About me" },
+      { href: "#features", label: "Features", icon: "grid_view" },
+      { href: "#quickstart", label: "Quickstart", icon: "terminal" },
+      { href: "#stack", label: "Tech Stack", icon: "layers" },
+      { href: "#about", label: "About me", icon: "person" },
     ],
     github: "GitHub",
     theme: { system: "System theme", light: "Light theme", dark: "Dark theme" },
@@ -359,11 +361,13 @@ const id: Dictionary = {
 
   header: {
     subtitle: "Monorepo NestJS + Nuxt",
+    menu: "Menu",
+    close: "Tutup",
     nav: [
-      { href: "#features", label: "Fitur" },
-      { href: "#quickstart", label: "Quickstart" },
-      { href: "#stack", label: "Tech Stack" },
-      { href: "#about", label: "Tentang saya" },
+      { href: "#features", label: "Fitur", icon: "grid_view" },
+      { href: "#quickstart", label: "Quickstart", icon: "terminal" },
+      { href: "#stack", label: "Tech Stack", icon: "layers" },
+      { href: "#about", label: "Tentang saya", icon: "person" },
     ],
     github: "GitHub",
     theme: { system: "Tema sistem", light: "Tema terang", dark: "Tema gelap" },

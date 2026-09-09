@@ -143,6 +143,14 @@ html {
   display: none;
 }
 
+/* Same unlayered-vs-stylesheet problem for the narrow-screen icon hide
+   in the language switcher (`max-sm:hidden`). */
+@media (max-width: 639.98px) {
+  .material-symbols-outlined.max-sm\:hidden {
+    display: none;
+  }
+}
+
 /* ── Copy-button feedback state (pure CSS class swap) ────────────────── */
 .copy-btn.is-copied .copy-default {
   display: none;

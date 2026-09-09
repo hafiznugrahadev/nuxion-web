@@ -14,8 +14,8 @@ const REPO = "https://github.com/hafiznugrahadev/nuxion";
 <header
   class="fixed inset-x-0 top-0 z-50 border-b border-outline-variant/40 bg-surface/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl"
 >
-  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
-    <a href={lang === "en" ? "/" : "/id/"} class="flex shrink-0 items-center gap-3">
+  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6">
+    <a href={lang === "en" ? "/" : "/id/"} class="flex shrink-0 items-center gap-2 sm:gap-3">
       <span class="inline-flex h-8 shrink-0 items-center">
         <img
           src="/images/nuxion.webp"
@@ -27,7 +27,9 @@ const REPO = "https://github.com/hafiznugrahadev/nuxion";
       </span>
       <div class="flex flex-col leading-none">
         <span class="text-base font-semibold tracking-tight text-on-surface">Nuxion</span>
-        <span class="mt-1 font-mono text-[11px] text-on-surface-variant">{d.header.subtitle}</span>
+        <span class="mt-1 hidden font-mono text-[11px] text-on-surface-variant sm:block"
+          >{d.header.subtitle}</span
+        >
       </div>
     </a>
 
@@ -44,32 +46,196 @@ const REPO = "https://github.com/hafiznugrahadev/nuxion";
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1 sm:gap-2">
       <LangSwitcher lang={lang} />
       <ThemeDropdown lang={lang} />
       <a
         href={REPO}
         target="_blank"
         rel="noopener"
-        class="inline-flex h-8 items-center gap-1.5 rounded-full bg-secondary text-secondary-foreground px-4 text-sm font-medium shadow-sm ring-1 ring-outline-variant/60 transition-colors hover:bg-surface-container-high"
+        class="hidden h-8 items-center gap-1.5 rounded-full bg-secondary text-secondary-foreground px-4 text-sm font-medium shadow-sm ring-1 ring-outline-variant/60 transition-colors hover:bg-surface-container-high lg:inline-flex"
+      >
+        <span class="material-symbols-outlined" style="font-size: 16px" aria-hidden="true">code</span>
+        {d.header.github}
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 hover:text-on-surface active:bg-on-surface-variant/10 lg:hidden"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={d.header.menu}
+        data-menu-trigger
+      >
+        <span class="material-symbols-outlined" style="font-size: 24px" aria-hidden="true" data-menu-icon="menu"
+          >menu</span
+        >
+        <span
+          class="material-symbols-outlined hidden"
+          style="font-size: 24px"
+          aria-hidden="true"
+          data-menu-icon="close">close</span
+        >
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile: side-sheet menu, opened from the burger. Sits outside <header>
+     because the header's backdrop-filter would otherwise become the
+     containing block for these fixed layers. Hidden at lg. -->
+<div data-mobile-menu class="lg:hidden">
+  <div data-menu-backdrop class="fixed inset-0 z-[60] bg-inverse-surface/50 backdrop-blur-[2px]"></div>
+
+  <div
+    id="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label={d.header.menu}
+    data-menu-sheet
+    class="fixed inset-y-0 right-0 z-[70] flex w-[min(20rem,85vw)] flex-col rounded-l-2xl border-l border-outline-variant/60 bg-surface-container-low pb-[env(safe-area-inset-bottom)] shadow-2xl"
+  >
+    <div class="flex items-center justify-between py-2 pl-5 pr-3">
+      <span class="text-sm font-semibold text-on-surface-variant">{d.header.menu}</span>
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 hover:text-on-surface active:bg-on-surface-variant/10"
+        aria-label={d.header.close}
+        data-menu-close
+      >
+        <span class="material-symbols-outlined" style="font-size: 22px" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex flex-1 flex-col gap-1 overflow-y-auto p-3 pt-1" aria-label={d.header.menu}>
+      {
+        d.header.nav.map((item) => (
+          <a
+            href={item.href}
+            class="flex min-h-14 items-center gap-3 rounded-xl px-4 text-base font-semibold text-on-surface transition-colors hover:bg-surface-container-high active:bg-surface-container-high"
+          >
+            <span
+              class="material-symbols-outlined text-on-surface-variant"
+              style="font-size: 20px"
+              aria-hidden="true"
+            >
+              {item.icon}
+            </span>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="border-t border-outline-variant/40 p-3">
+      <a
+        href={REPO}
+        target="_blank"
+        rel="noopener"
+        class="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-secondary px-4 text-sm font-medium text-secondary-foreground ring-1 ring-outline-variant/60 transition-colors hover:bg-surface-container-high active:bg-surface-container-high"
       >
         <span class="material-symbols-outlined" style="font-size: 16px" aria-hidden="true">code</span>
         {d.header.github}
       </a>
     </div>
   </div>
+</div>
 
-  <!-- Mobile: scrollable anchor pills (zero JS) -->
-  <nav class="flex gap-1 overflow-x-auto px-4 pb-2 sm:px-6 lg:hidden" aria-label="Menu mobile">
-    {
-      d.header.nav.map((item) => (
-        <a
-          href={item.href}
-          class="shrink-0 rounded-full bg-surface-container px-3.5 py-1.5 text-sm font-semibold text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
-        >
-          {item.label}
-        </a>
-      ))
+<style>
+  /* Slide the side sheet in from the right; visibility flips after the
+     transition so the closed sheet never traps focus or taps. */
+  [data-menu-backdrop] {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.25s;
+  }
+  [data-menu-sheet] {
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 0.3s;
+  }
+  .is-open [data-menu-backdrop] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+  .is-open [data-menu-sheet] {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-menu-backdrop],
+    [data-menu-sheet] {
+      transition: none;
     }
-  </nav>
-</header>
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-mobile-menu]").forEach((menu) => {
+    const trigger = document.querySelector<HTMLButtonElement>("[data-menu-trigger]");
+    const backdrop = menu.querySelector<HTMLElement>("[data-menu-backdrop]");
+    const sheet = menu.querySelector<HTMLElement>("[data-menu-sheet]");
+    const closeBtn = menu.querySelector<HTMLButtonElement>("[data-menu-close]");
+    if (!trigger || !backdrop || !sheet) return;
+
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const isOpen = () => menu.classList.contains("is-open");
+
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+      // Lock page scroll behind the sheet.
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      trigger.querySelectorAll<HTMLElement>("[data-menu-icon]").forEach((icon) => {
+        icon.classList.toggle("hidden", (icon.dataset.menuIcon === "close") !== open);
+      });
+      if (open) {
+        sheet.querySelector<HTMLElement>("a[href], button")?.focus();
+      } else if (!wide.matches) {
+        trigger.focus();
+      }
+    };
+
+    trigger.addEventListener("click", () => setOpen(!isOpen()));
+    closeBtn?.addEventListener("click", () => setOpen(false));
+    backdrop.addEventListener("click", () => setOpen(false));
+
+    // Choosing a destination closes the sheet and lets the anchor scroll.
+    sheet.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) setOpen(false);
+    });
+
+    // Keep Tab focus inside the open dialog.
+    sheet.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const focusables = Array.from(
+        sheet.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    // A viewport grown to desktop hides the sheet; release the scroll lock.
+    wide.addEventListener("change", () => {
+      if (wide.matches && isOpen()) setOpen(false);
+    });
+  });
+</script>
