@@ -1,5 +1,5 @@
 ---
-/** Mono-uppercase eyebrow + bold h2 + optional lead paragraph. */
+/** Mono eyebrow + display-weight h2 + optional lead paragraph. */
 interface Props {
   eyebrow: string;
   title: string;
@@ -9,19 +9,17 @@ interface Props {
 const { eyebrow, title, lead, icon } = Astro.props;
 ---
 
-<div class="flex max-w-2xl flex-col gap-1">
-  <div
-    class="flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-brand-teal-deep dark:text-brand-mint"
-  >
+<div class="flex max-w-2xl flex-col gap-3">
+  <div class="eyebrow">
     {
       icon && (
-        <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">
+        <span class="material-symbols-outlined" aria-hidden="true">
           {icon}
         </span>
       )
     }
     {eyebrow}
   </div>
-  <h2 class="text-3xl font-bold tracking-tight text-on-surface">{title}</h2>
-  {lead && <p class="leading-relaxed text-on-surface-variant">{lead}</p>}
+  <h2 class="text-balance text-3xl font-ui text-on-surface sm:text-4xl">{title}</h2>
+  {lead && <p class="text-base text-on-surface-variant">{lead}</p>}
 </div>

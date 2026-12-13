@@ -1,0 +1,525 @@
+/*
+ * Antigravity component classes, ported from the design system's
+ * components.css and trimmed to what this site uses, plus a few
+ * site-specific pieces (hero display type, theme menu, copy chip).
+ *
+ * Everything lives in @layer components so Tailwind utilities in the
+ * markup (e.g. `hidden`, `[--h:44px]`, `lg:hidden`) can still override it.
+ */
+@layer components {
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  .wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 5vw, var(--page-margin));
+  }
+
+  /* ── Top bar ───────────────────────────────────────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--overlay);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    border-radius: var(--radius-sm);
+  }
+  .brand-name {
+    font-size: 17px;
+    line-height: 20px;
+    font-weight: var(--weight-ui);
+    letter-spacing: -0.1px;
+  }
+
+  /* ── Buttons ───────────────────────────────────────────────────────── */
+  .btn {
+    --h: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--h);
+    padding: 0 24px;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-size: 15px;
+    font-weight: var(--weight-ui);
+    letter-spacing: 0.16px;
+    line-height: 22px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    isolation: isolate;
+    transition:
+      background-color var(--duration-fast) var(--ease-out-quad),
+      border-color var(--duration-fast) var(--ease-out-quad),
+      transform var(--duration-fast) var(--ease-out-quad);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn .material-symbols-outlined {
+    font-size: 18px;
+  }
+  .btn.has-trailing {
+    padding-right: 16px;
+  }
+  .btn-sm {
+    --h: 36px;
+    padding: 0 16px;
+    font-size: var(--sm-size);
+  }
+  .btn-sm .material-symbols-outlined {
+    font-size: 16px;
+  }
+  .btn-sm.has-trailing {
+    padding-right: 10px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .btn-secondary {
+    background: var(--secondary);
+    border-color: var(--outline-variant);
+    color: var(--on-surface);
+  }
+  .btn-secondary:hover {
+    background: var(--secondary-hover);
+  }
+  .btn-outlined {
+    background: transparent;
+    border-color: var(--outline);
+    color: var(--on-surface);
+  }
+  .btn-outlined:hover {
+    background: var(--state-hover);
+  }
+  .btn-text {
+    background: transparent;
+    color: var(--on-surface-variant);
+    padding: 0 16px;
+  }
+  .btn-text:hover {
+    background: var(--state-hover);
+    color: var(--on-surface);
+  }
+  .btn-text:active {
+    background: var(--state-pressed);
+  }
+  .btn-icon {
+    width: var(--h);
+    padding: 0;
+  }
+  .btn-on-dark {
+    background: var(--grey-0);
+    color: var(--grey-1200);
+  }
+  .btn-on-dark:hover {
+    background: var(--grey-50);
+  }
+  .btn-on-dark-secondary {
+    background: rgba(var(--grey-400-rgb), 0.2);
+    border-color: rgba(var(--grey-50-rgb), 0.06);
+    color: var(--grey-0);
+  }
+  .btn-on-dark-secondary:hover {
+    background: rgba(var(--grey-400-rgb), 0.3);
+  }
+
+  /* ── Tags, chips, icon chip ────────────────────────────────────────── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    font-size: var(--sm-size);
+    line-height: var(--sm-line-height);
+    letter-spacing: var(--sm-letter-spacing);
+    color: var(--on-surface);
+    white-space: nowrap;
+  }
+  .tag .material-symbols-outlined {
+    font-size: 16px;
+  }
+  .tag-sm {
+    height: 26px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: var(--xs-size);
+    line-height: var(--xs-line-height);
+    letter-spacing: var(--xs-letter-spacing);
+    color: var(--on-surface-variant);
+  }
+  .tag-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px 0 10px;
+    border-radius: 9px;
+    background: rgba(26, 115, 232, 0.1);
+    color: var(--link-strong);
+    font-size: 13px;
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .tag-blue {
+    background: rgba(138, 180, 248, 0.14);
+  }
+  .tag-blue .material-symbols-outlined {
+    font-size: 16px;
+  }
+  .icon-chip {
+    --s: 44px;
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    border: 1px solid var(--outline-variant);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    place-items: center;
+    color: var(--on-surface);
+    transition:
+      transform var(--duration-base) var(--ease-out-expo),
+      box-shadow var(--duration-base) var(--ease-out-expo);
+  }
+  .icon-chip .material-symbols-outlined {
+    font-size: 20px;
+  }
+  .icon-chip-sm {
+    --s: 32px;
+    box-shadow: none;
+  }
+  .icon-chip-sm .material-symbols-outlined {
+    font-size: 16px;
+  }
+  .card:hover .icon-chip:not(.icon-chip-sm),
+  .group:hover .icon-chip:not(.icon-chip-sm) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Cards ─────────────────────────────────────────────────────────── */
+  .card {
+    position: relative;
+    background: var(--surface-container);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    transition: background-color var(--duration-base) var(--ease-out-quint);
+  }
+  .card:hover {
+    background: var(--surface-container-high);
+  }
+  /* Emphasis card: near-black in light, a lifted grey in dark. */
+  .panel-inverse {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--grey-1200);
+    color: var(--grey-10);
+  }
+  [data-theme="dark"] .panel-inverse {
+    background: var(--grey-1000);
+  }
+  .on-inverse-muted {
+    color: var(--grey-300);
+  }
+
+  /* ── Tabs (segmented control) ──────────────────────────────────────── */
+  .tabs {
+    display: inline-flex;
+    max-width: 100%;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-full);
+    background: var(--secondary);
+    border: 1px solid var(--outline-variant);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs button {
+    cursor: pointer;
+    flex: none;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-size: var(--sm-size);
+    line-height: var(--sm-line-height);
+    color: var(--on-surface-variant);
+    transition:
+      background-color var(--duration-base) var(--ease-out-quint),
+      color var(--duration-base) var(--ease-out-quint);
+  }
+  .tabs button:hover {
+    color: var(--on-surface);
+  }
+  .tabs button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .tabs button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 0;
+  }
+
+  /* ── Code & terminal (always dark, both themes) ────────────────────── */
+  .codebox {
+    position: relative;
+    background: var(--grey-1200);
+    color: var(--grey-50);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(var(--grey-50-rgb), 0.08);
+  }
+  .codebox .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 12px 10px 20px;
+    border-bottom: 1px solid rgba(var(--grey-50-rgb), 0.08);
+    font-size: var(--xs-size);
+    line-height: var(--xs-line-height);
+    color: var(--grey-300);
+  }
+  .codebox .bar .mono {
+    font-family: var(--font-mono);
+  }
+  .codebox pre {
+    margin: 0;
+    padding: 20px;
+    max-height: 460px;
+    overflow: auto;
+    font-size: 12.5px;
+    line-height: 19px;
+  }
+  .term-win {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--grey-1200);
+    color: var(--grey-300);
+    border: 1px solid rgba(var(--grey-50-rgb), 0.12);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(var(--grey-50-rgb), 0.06);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 16px;
+    color: var(--grey-300);
+  }
+  .term-bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: block;
+    flex: none;
+  }
+  .term-body {
+    padding: 16px 18px 18px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 21px;
+    color: var(--grey-300);
+  }
+  .term-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 18px;
+    border-top: 1px solid rgba(var(--grey-50-rgb), 0.06);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--grey-300);
+  }
+  .term-hl {
+    color: var(--grey-10);
+  }
+
+  /* Copy chip: small pill used on dark code surfaces. */
+  .copy-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-full);
+    background: rgba(var(--grey-400-rgb), 0.2);
+    border: 1px solid rgba(var(--grey-50-rgb), 0.06);
+    color: var(--grey-0);
+    font-family: var(--font-sans);
+    font-size: var(--xs-size);
+    line-height: 1;
+    font-weight: var(--weight-ui);
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    flex: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out-quad),
+      transform var(--duration-fast) var(--ease-out-quad);
+  }
+  .copy-chip:hover {
+    background: rgba(var(--grey-400-rgb), 0.32);
+  }
+  .copy-chip:active {
+    transform: scale(0.98);
+  }
+  .copy-chip .copy-default,
+  .copy-chip .copy-copied {
+    gap: 6px;
+  }
+
+  /* ── Media glow card (spectrum only as light at the edge) ──────────── */
+  .glow {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    isolation: isolate;
+    padding: 28px;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(from var(--glow-angle), var(--glow-stops));
+    animation: glow-turn 32s linear infinite;
+  }
+  .glow::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 26px;
+    background: var(--surface-container);
+    filter: blur(14px);
+    z-index: -1;
+  }
+  [data-theme="dark"] .glow::after {
+    background: var(--grey-1100);
+  }
+  /* Larger dark media card (CTA): thinner edge light so it stays restrained. */
+  .glow-dark::after {
+    inset: 9px;
+    border-radius: 28px;
+    filter: blur(9px);
+    background: var(--grey-1200);
+  }
+  [data-theme="dark"] .glow-dark::after {
+    background: var(--grey-1100);
+  }
+
+  /* ── Dropdown menu (theme picker) ──────────────────────────────────── */
+  .menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 60;
+    min-width: 212px;
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-size: var(--sm-size);
+    line-height: var(--sm-line-height);
+    color: var(--on-surface-variant);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out-quad),
+      color var(--duration-fast) var(--ease-out-quad);
+  }
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    background: var(--state-hover);
+    color: var(--on-surface);
+  }
+  .menu-item[aria-checked="true"] {
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    font-weight: var(--weight-medium);
+  }
+  .menu-item[aria-checked="true"]::after {
+    content: "check";
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 1;
+    margin-left: auto;
+    font-feature-settings: "liga";
+  }
+
+  /* ── Type helpers ──────────────────────────────────────────────────── */
+  .display {
+    font-size: clamp(2.75rem, 1.2rem + 5.6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-weight: var(--weight-ui);
+  }
+  .spectrum-text {
+    background: var(--gradient-spectrum-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--xs-size);
+    line-height: var(--xs-line-height);
+    letter-spacing: 0.4px;
+    color: var(--on-surface-variant);
+  }
+  .eyebrow .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  /* ── Entrance (hero only, staggered via --i) ───────────────────────── */
+  .rise {
+    animation: rise 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}

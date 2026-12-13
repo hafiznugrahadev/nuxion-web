@@ -81,8 +81,8 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={alternate("en")} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:type" content="website" />
@@ -100,12 +100,18 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Fonts: brand stack falls back to Poppins; icons use Material Symbols. -->
+    <!-- Fonts: Google Sans Flex (UI/display) + Google Sans Code (mono) are
+         loaded as separate sheets so one failing never blocks the other.
+         Icons use Material Symbols. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..600&display=swap"
     />
     <link
       rel="stylesheet"
@@ -133,7 +139,7 @@ const jsonLd = {
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-surface text-on-surface antialiased">
+  <body class="flex min-h-screen flex-col bg-surface font-normal text-on-surface antialiased">
     <slot />
     <script>
       import "../scripts/copy";

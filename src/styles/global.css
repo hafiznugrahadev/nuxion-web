@@ -1,115 +1,161 @@
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./components.css";
+
+/* Antigravity design system. Tokens (grey ramp, semantic light/dark set,
+   type scale, radii, shadows, easing) live in tokens.css, copied verbatim
+   from the skill. Component classes live in components.css. */
 
 /* Dark mode is driven by the data-theme attribute (set before paint by the
    inline script in Layout.astro), not by prefers-color-scheme directly. */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* ── MD3 role tokens (raw values flip per theme) ─────────────────────── */
+/* ── Site-only additions to the token set ────────────────────────────── */
 :root {
-  --md-surface: #fcfcfc;
-  --md-on-surface: #333333;
-  --md-surface-container: #f0f0f0;
-  --md-surface-container-low: #f5f5f5;
-  --md-surface-container-high: #ebebeb;
-  --md-surface-container-highest: #e6e6e6;
-  --md-surface-container-lowest: #ffffff;
-  --md-on-surface-variant: #666666;
-  --md-outline: #999999;
-  --md-outline-variant: #cccccc;
-  --md-secondary-container: #e6e6e6;
-  --md-on-secondary-container: #333333;
-  --md-primary: #000000;
-  --md-on-primary: #ffffff;
-  --md-secondary: #ffffff;
-  --md-on-secondary: #ffffff;
-  --md-error: #d42847;
-  --md-warning: #7a5000;
-  --md-inverse-surface: #333333;
-  --md-inverse-on-surface: #f5f5f5;
-  --md-primary-container: #e6e6e6;
-  --md-on-primary-container: #333333;
-  --md-tertiary-container: #e6ce9f;
+  /* Syntax/terminal accents, taken from the skill's .term-body palette. */
+  --code-blue: #8ab4f8;
+  --code-green: #81c995;
+  --code-red: #f28b82;
+  /* Same stops as --gradient-glow; the angle is a variable so it can turn. */
+  --glow-stops: #3279f9, #4fa3ff, #34a853, #fbbc04, #ea4335, #c58af9, #3279f9;
 
-  /* Brand palette (static, same in both themes) */
-  --md-brand-navy: #16265c;
-  --md-brand-blue: #2e4396;
-  --md-brand-teal: #0aa590;
-  --md-brand-teal-deep: #0a6e60;
-  --md-brand-mint: #26e89d;
+  /* Contrast adjustments for TEXT on light surfaces only. The skill's raw
+     spectrum yellow (#fbbc04) is 1.7:1 on white and --link is 3.8:1 on its
+     own 10% tint, so light theme gets deeper stops/ink; dark theme below
+     uses the skill values unchanged. */
+  --gradient-spectrum-text: linear-gradient(90deg, #3279f9 0%, #3b8de0 22%, #2b9448 46%, #c97a00 70%, #ea4335 100%);
+  --link-strong: #185abc;
+}
+[data-theme="dark"] {
+  --gradient-spectrum-text: var(--gradient-spectrum);
+  --link-strong: var(--code-blue);
 }
 
-[data-theme="dark"] {
-  /* Darker than the reference ramp (#333 base) per user preference. */
-  --md-surface: #262626;
-  --md-on-surface: #e6e6e6;
-  --md-surface-container: #2e2e2e;
-  --md-surface-container-low: #1e1e1e;
-  --md-surface-container-high: #363636;
-  --md-surface-container-highest: #404040;
-  --md-surface-container-lowest: #141414;
-  --md-on-surface-variant: #e6e6e6;
-  --md-outline: #b3b3b3;
-  --md-outline-variant: #3f3f3f;
-  --md-secondary-container: #666666;
-  --md-on-secondary-container: #e6e6e6;
-  --md-primary: #e6e6e6;
-  --md-on-primary: #4c4c4c;
-  --md-secondary: #666666;
-  --md-on-secondary: #4c4c4c;
-  --md-error: #e692a1;
-  --md-warning: #f7c154;
-  --md-inverse-surface: #fcfcfc;
-  --md-inverse-on-surface: #333333;
-  --md-primary-container: #666666;
-  --md-on-primary-container: #e6e6e6;
-  --md-tertiary-container: #664403;
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 200deg;
 }
 
 /* ── Tailwind theme mapping ──────────────────────────────────────────── */
-/* `inline` makes each utility emit the --md-* var directly so it
-   re-resolves wherever [data-theme] applies. Use the --md-* names (not
-   var(--color-*)) in hand-written CSS. */
+/* `inline` makes each utility emit the semantic var directly, so colors
+   re-resolve wherever [data-theme] applies. */
 @theme inline {
-  --color-surface: var(--md-surface);
-  --color-on-surface: var(--md-on-surface);
-  --color-surface-container: var(--md-surface-container);
-  --color-surface-container-low: var(--md-surface-container-low);
-  --color-surface-container-high: var(--md-surface-container-high);
-  --color-surface-container-highest: var(--md-surface-container-highest);
-  --color-surface-container-lowest: var(--md-surface-container-lowest);
-  --color-on-surface-variant: var(--md-on-surface-variant);
-  --color-outline: var(--md-outline);
-  --color-outline-variant: var(--md-outline-variant);
-  --color-secondary-container: var(--md-secondary-container);
-  --color-on-secondary-container: var(--md-on-secondary-container);
-  --color-primary: var(--md-primary);
-  --color-on-primary: var(--md-on-primary);
-  --color-secondary: var(--md-secondary);
-  --color-on-secondary: var(--md-on-secondary);
-  /* Alias used by filled secondary buttons (same convention as the reference). */
-  --color-secondary-foreground: var(--md-on-secondary-container);
-  --color-error: var(--md-error);
-  --color-warning: var(--md-warning);
-  --color-inverse-surface: var(--md-inverse-surface);
-  --color-inverse-on-surface: var(--md-inverse-on-surface);
-  --color-primary-container: var(--md-primary-container);
-  --color-on-primary-container: var(--md-on-primary-container);
-  --color-tertiary-container: var(--md-tertiary-container);
-  --color-brand-navy: var(--md-brand-navy);
-  --color-brand-blue: var(--md-brand-blue);
-  --color-brand-teal: var(--md-brand-teal);
-  --color-brand-teal-deep: var(--md-brand-teal-deep);
-  --color-brand-mint: var(--md-brand-mint);
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-higher: var(--surface-container-higher);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-state-hover: var(--state-hover);
+  --color-state-pressed: var(--state-pressed);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-link: var(--link);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-green: var(--accent-green);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-red: var(--accent-red);
+  --color-code-blue: var(--code-blue);
+  --color-code-green: var(--code-green);
+  --color-code-red: var(--code-red);
+  --color-grey-10: var(--grey-10);
+  --color-grey-50: var(--grey-50);
+  --color-grey-300: var(--grey-300);
+  --color-grey-1200: var(--grey-1200);
 }
 
+/* Static values: these deliberately replace Tailwind's defaults
+   (text-xl, rounded-xl, shadow-md, ...) with the Antigravity scale. */
 @theme {
-  --font-sans: "Google Sans", "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Google Sans Flex", "Google Sans", -apple-system, system-ui, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-weight-ui: 450;
+
+  --text-xs: 12.5px;
+  --text-xs--line-height: 15.5px;
+  --text-xs--letter-spacing: 0.11px;
+  --text-sm: 14.5px;
+  --text-sm--line-height: 21.02px;
+  --text-sm--letter-spacing: 0.16px;
+  --text-base: 17.5px;
+  --text-base--line-height: 25.38px;
+  --text-base--letter-spacing: 0.18px;
+  --text-md: 20px;
+  --text-md--line-height: 26px;
+  --text-md--letter-spacing: -0.05px;
+  --text-lg: 22px;
+  --text-lg--line-height: 24.64px;
+  --text-lg--letter-spacing: -0.08px;
+  --text-xl: 24px;
+  --text-xl--line-height: 25.92px;
+  --text-xl--letter-spacing: -0.07px;
+  --text-2xl: 28px;
+  --text-2xl--line-height: 30.24px;
+  --text-2xl--letter-spacing: -0.1px;
+  --text-3xl: 32px;
+  --text-3xl--line-height: 33.92px;
+  --text-3xl--letter-spacing: -0.15px;
+  --text-4xl: 42px;
+  --text-4xl--line-height: 43.68px;
+  --text-4xl--letter-spacing: -0.73px;
+  --text-5xl: 54px;
+  --text-5xl--line-height: 56.16px;
+  --text-5xl--letter-spacing: -0.95px;
+  --text-6xl: 72px;
+  --text-6xl--line-height: 72px;
+  --text-6xl--letter-spacing: -1.44px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-2xl: 48px;
+
+  --shadow-sm: 0 2px 8px 0 rgba(18, 19, 23, 0.04);
+  --shadow-md: 0 14px 36px -4px rgba(0, 0, 0, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px 0 rgba(0, 0, 0, 0.12), 0 3px 10px 0 rgba(0, 0, 0, 0.04);
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* ── Base ────────────────────────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--surface);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--base-size);
+    line-height: var(--base-line-height);
+    letter-spacing: var(--base-letter-spacing);
+    font-weight: var(--weight-regular);
+    transition:
+      background-color var(--duration-base) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgba(50, 121, 249, 0.22);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -131,7 +177,8 @@ html {
     text-transform: none;
     white-space: nowrap;
     direction: ltr;
-    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    /* Lighter stroke to sit next to Google Sans Flex. */
+    font-variation-settings: "FILL" 0, "wght" 350, "GRAD" 0, "opsz" 24;
     user-select: none;
   }
 }
@@ -152,6 +199,9 @@ html {
 }
 
 /* ── Copy-button feedback state (pure CSS class swap) ────────────────── */
+.copy-btn .material-symbols-outlined {
+  font-size: 1.2em;
+}
 .copy-btn.is-copied .copy-default {
   display: none;
 }
@@ -159,64 +209,44 @@ html {
   display: none;
 }
 
-/* ── Hero ambience (decorative layers, frozen under reduced motion) ──── */
-.hero-grid {
-  position: absolute;
-  inset: -3rem;
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
-  animation: hero-grid-pan 70s linear infinite;
-}
-[data-theme="dark"] .hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-}
-.hero-grid-mask {
-  mask-image: radial-gradient(90% 72% at 50% 0%, black 32%, transparent 78%);
-  -webkit-mask-image: radial-gradient(90% 72% at 50% 0%, black 32%, transparent 78%);
-}
-
-@keyframes hero-grid-pan {
+/* ── Motion ──────────────────────────────────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
   to {
-    transform: translate3d(44px, 44px, 0);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-@keyframes hero-drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(9%, -7%, 0) scale(1.14);
+@keyframes glow-turn {
+  to {
+    --glow-angle: 560deg;
   }
 }
-@keyframes hero-drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.06);
-  }
-  50% {
-    transform: translate3d(-11%, 9%, 0) scale(0.94);
-  }
-}
-@keyframes hero-sweep {
+@keyframes pulse-ring {
   0% {
-    transform: translateX(-170%) skewX(-14deg);
+    transform: scale(1);
+    opacity: 0.55;
   }
-  55%,
+  80%,
   100% {
-    transform: translateX(360%) skewX(-14deg);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
+/* Honour the OS setting: stop decorative loops, keep final states. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-grid,
-  .hero-drift-a,
-  .hero-drift-b,
-  .hero-sweep {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .glow {
+    animation: none;
   }
 }

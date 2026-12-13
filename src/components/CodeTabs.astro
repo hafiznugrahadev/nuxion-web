@@ -16,11 +16,11 @@ const { tabs, copyLabel, copiedLabel } = Astro.props;
 const uid = `codetabs-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<div data-code-tabs class="overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface shadow-sm">
+<div data-code-tabs class="min-w-0">
   <div
     role="tablist"
     aria-label={tabs.map((tab) => tab.label).join(" / ")}
-    class="flex flex-wrap items-center gap-1 border-b border-outline-variant/40 bg-surface-container-low px-3 py-2"
+    class="tabs"
   >
     {
       tabs.map((tab, i) => (
@@ -32,7 +32,7 @@ const uid = `codetabs-${Math.random().toString(36).slice(2, 8)}`;
           aria-selected={i === 0 ? "true" : "false"}
           tabindex={i === 0 ? 0 : -1}
           data-tab-index={i}
-          class="rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors aria-selected:bg-secondary-container aria-selected:text-on-secondary-container data-[inactive]:text-on-surface-variant hover:data-[inactive]:bg-surface-container-high"
+          class="font-mono text-[13px]"
           data-inactive={i === 0 ? undefined : ""}
         >
           {tab.label}
@@ -47,23 +47,20 @@ const uid = `codetabs-${Math.random().toString(36).slice(2, 8)}`;
         role="tabpanel"
         id={`${uid}-panel-${i}`}
         aria-labelledby={`${uid}-tab-${i}`}
-        class:list={["flex flex-col", i !== 0 && "hidden"]}
+        class:list={["codebox mt-3", i !== 0 && "hidden"]}
         data-panel-index={i}
         tabindex="0"
       >
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/30 px-5 py-3">
-          <p class="text-sm text-on-surface-variant">{tab.desc}</p>
+        <div class="bar">
+          <p class="min-w-0 flex-1 basis-60 text-sm text-grey-300">{tab.desc}</p>
           <CopyButton
             target={`#${uid}-code-${i}`}
             label={copyLabel}
             copiedLabel={copiedLabel}
-            class="shrink-0 rounded-lg px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-on-surface-variant ring-1 ring-outline-variant/60 transition-colors hover:bg-surface-container"
+            class="copy-chip"
           />
         </div>
-        <pre
-          id={`${uid}-code-${i}`}
-          class="overflow-x-auto bg-inverse-surface p-5 font-mono text-xs leading-relaxed text-inverse-on-surface dark:bg-surface-container-lowest dark:text-on-surface"><code>{tab.code}</code></pre
-        >
+        <pre id={`${uid}-code-${i}`} class="font-mono"><code>{tab.code}</code></pre>
       </div>
     ))
   }

@@ -17,7 +17,7 @@ const OPTIONS = [
 <div class="relative" data-theme-dropdown>
   <button
     type="button"
-    class="inline-flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 hover:text-on-surface active:bg-on-surface-variant/10 lg:h-10 lg:w-10"
+    class="btn btn-text btn-icon [--h:44px] lg:[--h:36px]"
     aria-haspopup="menu"
     aria-expanded="false"
     aria-label={labels.system}
@@ -40,7 +40,7 @@ const OPTIONS = [
   <div
     role="menu"
     aria-label={labels.system}
-    class="absolute right-0 top-full z-50 mt-2 hidden w-44 rounded-xl border border-outline-variant/60 bg-surface-container-low p-1 shadow-lg"
+    class="menu-panel hidden"
     data-menu
   >
     {
@@ -51,7 +51,7 @@ const OPTIONS = [
           aria-checked="false"
           data-mode={option.mode}
           data-label={option.label}
-          class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface aria-checked:bg-secondary-container aria-checked:text-on-secondary-container"
+          class="menu-item"
         >
           <span class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">
             {option.icon}

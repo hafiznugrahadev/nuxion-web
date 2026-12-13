@@ -11,22 +11,24 @@ const all = t(lang);
 const d = all.stack;
 ---
 
-<section id="stack" class="scroll-mt-24 bg-surface-container-low py-20 md:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <SectionHeading eyebrow={d.eyebrow} title={d.title} lead={d.desc} icon="layers" />
+<section id="stack" class="scroll-mt-16 py-16 lg:py-22">
+  <div class="wrap">
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col gap-8 lg:col-span-5">
+        <SectionHeading eyebrow={d.eyebrow} title={d.title} lead={d.desc} icon="layers" />
 
-    <div class="mt-8 flex flex-wrap gap-2">
-      {
-        d.chips.map((chip) => (
-          <span class="rounded-full border border-outline-variant/60 bg-surface px-3.5 py-1.5 text-xs font-medium text-on-surface-variant shadow-sm transition-colors hover:border-brand-teal-deep/40 hover:text-on-surface">
-            {chip}
-          </span>
-        ))
-      }
-    </div>
+        <ul class="flex flex-wrap gap-2" aria-label={d.title}>
+          {
+            d.chips.map((chip) => (
+              <li class="tag cursor-default">{chip}</li>
+            ))
+          }
+        </ul>
+      </div>
 
-    <div class="mt-10 max-w-4xl">
-      <CodeTabs tabs={d.tabs} copyLabel={all.quickstart.copy} copiedLabel={all.quickstart.copied} />
+      <div class="min-w-0 lg:col-span-7">
+        <CodeTabs tabs={d.tabs} copyLabel={all.quickstart.copy} copiedLabel={all.quickstart.copied} />
+      </div>
     </div>
   </div>
 </section>
