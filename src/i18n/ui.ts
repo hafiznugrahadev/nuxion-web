@@ -367,7 +367,7 @@ const id: Dictionary = {
   meta: {
     title: "Nuxion · Starter kit NestJS + Nuxt",
     description:
-      "Starter kit monorepo NestJS + Nuxt: autentikasi, role-based access, datatable pengguna, dan komponen siap pakai untuk membangun produkmu.",
+      "Nuxion menyatukan API NestJS dan aplikasi Nuxt dalam satu repositori. Fitur bawaan mencakup login, pengaturan hak akses, dan tabel pengguna.",
   },
 
   header: {
@@ -391,7 +391,7 @@ const id: Dictionary = {
     titleTop: "NestJS + Nuxt",
     titleBrand: "Nuxion",
     pitch:
-      "Starter kit monorepo NestJS + Nuxt: autentikasi, role-based access, datatable pengguna, dan komponen siap pakai untuk membangun produkmu.",
+      "Nuxion menggabungkan API NestJS dan aplikasi Nuxt dalam satu repositori. Fitur login, pembatasan akses berdasarkan peran, dan tabel pengguna dengan kolom pencarian sudah tersedia.",
     ctaInstall: "Install dengan Bun",
     ctaGithub: "Lihat di GitHub",
     checks: [
@@ -418,17 +418,17 @@ const id: Dictionary = {
   quickstart: {
     eyebrow: "Quickstart",
     title: "Mulai proyekmu dalam satu perintah",
-    desc: "Scaffolder meng-clone kit, mengganti namanya sesuai proyekmu, menulis .env berisi JWT secret acak, memasang dependencies, lalu membuat git history baru.",
-    scaffolderLabel: "Scaffolder (disarankan)",
+    desc: "Perintah ini menyalin repositori Nuxion, membuat file .env berisi kunci rahasia JWT, memasang dependensi, lalu membuat riwayat Git baru.",
+    scaffolderLabel: "Proyek baru",
     scaffolderCmd: "bun create nuxion@latest my-app",
     scaffolderNote:
-      "Task Turbo, template .env, shared type contracts, dan auth sudah jalan sejak pertama dijalankan.",
-    copy: "Copy",
+      "Ganti my-app dengan nama proyekmu.",
+    copy: "Salin",
     copied: "Tersalin!",
     manual: {
-      pill: "Bootstrap manual",
-      title: "Sudah clone repo-nya?",
-      desc: "Jalankan setup yang sama secara manual:",
+      pill: "Repositori lokal",
+      title: "Instalasi manual",
+      desc: "Jika repositori sudah ada di komputer kamu, jalankan perintah berikut dari folder proyek.",
       checklist: [
         "Bun workspaces + task Turborepo",
         "Satu .env di root untuk kedua app",
@@ -437,7 +437,7 @@ const id: Dictionary = {
       guaranteeTitle: "Satu package untuk tipe DTO",
       guaranteeDesc: "Kedua app memakai shared types, jadi DTO tetap sinkron",
       terminalTitle: "manual-setup.sh",
-      copyAll: "Copy semua langkah",
+      copyAll: "Salin semua langkah",
       steps: [
         {
           comment: "# 1. Pasang dependencies (Bun workspaces)",
@@ -514,15 +514,15 @@ const id: Dictionary = {
         pill: "Pino + Mattermost",
         title: "Logging terstruktur",
         desc: "Log JSON ke stdout di produksi dan output yang mudah dibaca di dev. Driver webhook Mattermost opsional mengirim error ke channel kamu dan menampungnya di buffer, jadi logging tidak pernah menahan app.",
-        specs: ["Level-gated, default error", "Fire-and-forget + retry", "Lewati HTTP access log"],
+        specs: ["Level bawaan: error", "Kirim ulang jika gagal", "Abaikan log akses HTTP"],
       },
     ],
   },
 
   stack: {
     eyebrow: "Tech stack",
-    title: "Dibangun di atas",
-    desc: "Library dan layanan yang dipakai repo ini. Tab menampilkan tiga file konfigurasinya.",
+    title: "Teknologi di balik Nuxion",
+    desc: "API dan aplikasi web memakai tipe TypeScript yang sama. Keduanya juga membaca konfigurasi dari satu file .env.",
     chips: [
       "Bun 1.3",
       "Turborepo",
@@ -567,7 +567,7 @@ MATTERMOST_LOG_LEVEL=error`,
       },
       {
         label: "turbo.json",
-        desc: "Dev paralel, build ter-cache, dan task typecheck bersama di seluruh workspace.",
+        desc: "Turborepo menjalankan kedua aplikasi secara paralel, menyimpan hasil build dalam cache, dan memeriksa tipe di seluruh workspace.",
         code: `{
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
@@ -588,7 +588,7 @@ MATTERMOST_LOG_LEVEL=error`,
     eyebrow: "Pembuat",
     title: "Tentang saya",
     bio: [
-      `Saya Hafiz Nugraha, fullstack developer di Tabalong, Indonesia. Sudah ${YEARS_OF_EXPERIENCE}+ tahun saya membangun aplikasi web produksi untuk pemerintahan dan perusahaan. Belakangan saya fokus pada integrasi AI dan infrastruktur self-hosted.`,
+      `Saya Hafiz Nugraha, pengembang web di Tabalong, Indonesia. Selama ${YEARS_OF_EXPERIENCE}+ tahun, saya membuat aplikasi web untuk instansi pemerintah dan perusahaan. Belakangan saya fokus pada integrasi AI dan pengelolaan server sendiri.`,
       "Saya yang membuat Nuxion dan merawatnya sebagai proyek open source. Saya juga menerima proyek freelance di akhir pekan, Jumat malam sampai Minggu (WITA, GMT+8).",
     ],
     focusLabel: "Yang saya kerjakan",
@@ -599,7 +599,7 @@ MATTERMOST_LOG_LEVEL=error`,
       "API NestJS: OAuth2 dan audit logging",
       "Frontend Nuxt 4 + Vue 3: stack Nuxion, dengan Tailwind, Pinia, dan TanStack Query",
       "Flutter: aplikasi iOS dan Android dari satu codebase",
-      "Infrastruktur self-hosted: Proxmox, Docker, storage S3-compatible",
+      "Pengelolaan server dengan Proxmox, Docker, dan penyimpanan yang kompatibel dengan S3",
     ],
     projectsLabel: "Karya produksi pilihan",
     projects: [
@@ -612,7 +612,7 @@ MATTERMOST_LOG_LEVEL=error`,
       },
       {
         name: "Erzeharmoni",
-        desc: "ERP untuk perusahaan properti: purchase order (volume Rp 37 M+), penjualan kavling dan cluster, inventori, supplier, dan HR. Saya lead developer-nya.",
+        desc: "Saya memimpin pengembangan ERP untuk perusahaan properti. Sistem ini mencatat pesanan pembelian senilai lebih dari Rp37 miliar, penjualan kavling dan klaster, stok, pemasok, serta data karyawan.",
         link: "https://erzeharmoni.com",
         tags: ["Laravel", "Inertia", "React", "MySQL"],
         featured: false,
@@ -633,7 +633,7 @@ MATTERMOST_LOG_LEVEL=error`,
       },
       {
         name: "Desa Platform",
-        desc: "Platform website desa multi-tenant, dengan wildcard SSL untuk setiap situs desa. CMS Laravel, API NestJS + TanStack Start, dan aplikasi Flutter SmartDesa.",
+        desc: "Setiap desa mengelola situs sendiri di satu platform dengan wildcard SSL. Platform ini mencakup CMS Laravel, API NestJS dan TanStack Start, serta aplikasi Flutter SmartDesa.",
         link: "https://desa.tabalongkab.go.id",
         tags: ["Laravel", "NestJS", "TanStack Start", "Flutter", "PostgreSQL", "Redis"],
         featured: false,
@@ -647,7 +647,7 @@ MATTERMOST_LOG_LEVEL=error`,
       },
       {
         name: "Halo Tabalong",
-        desc: "Portal pengaduan layanan publik. Warga mengirim laporan dengan foto dan lokasi GPS yang menjadi tiket ber-SLA, di 131 desa dan 40+ dinas. Login lewat SSO Tabalong.",
+        desc: "Warga masuk lewat SSO Tabalong dan mengirim pengaduan dengan foto serta lokasi GPS. Portal ini melacak tenggat penanganan tiap tiket sesuai SLA dan mencakup 131 desa serta lebih dari 40 dinas.",
         link: "https://halo.tabalongkab.go.id",
         tags: ["NestJS", "Nuxt", "PostgreSQL", "Redis"],
         featured: false,
@@ -682,21 +682,21 @@ MATTERMOST_LOG_LEVEL=error`,
 
   cta: {
     eyebrow: "Satu perintah",
-    title: "Lewati setup auth dan datatable.",
-    desc: "Scaffold monorepo NestJS + Nuxt yang login, role, dan manajemen penggunanya sudah jalan.",
-    copyCta: "Copy perintah scaffolder",
+    title: "Buat proyek Nuxion dengan Bun",
+    desc: "Salin perintah ini ke terminal untuk membuat proyek dengan fitur login dan pengelolaan pengguna.",
+    copyCta: "Salin perintah",
     docsCta: "Baca dokumentasi",
     copied: "Tersalin!",
   },
 
   footer: {
-    tagline: "Monorepo full-stack NestJS + Nuxt",
+    tagline: "Monorepo NestJS dan Nuxt",
     links: [
       { label: "Repo GitHub", href: "https://github.com/hafiznugrahadev/nuxion" },
       { label: "Releases", href: "https://github.com/hafiznugrahadev/nuxion/releases" },
       { label: "Lisensi MIT", href: "https://github.com/hafiznugrahadev/nuxion/blob/main/LICENSE" },
     ],
-    copyright: "© 2026 Nuxion · Open-source di bawah Lisensi MIT.",
+    copyright: "© 2026 Nuxion · Kode sumber tersedia dengan lisensi MIT.",
     chips: ["NestJS 12", "Nuxt 4", "Turborepo"],
   },
 };
